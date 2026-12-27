@@ -27,7 +27,7 @@ describe('Sidebar', () => {
     const navButtons = Array.from(compiled.querySelectorAll<HTMLButtonElement>('.nav-item'));
 
     expect(navButtons).toHaveLength(4);
-    expect(navButtons.map((btn) => btn.textContent?.trim())).toEqual([
+    expect(navButtons.map((navButton) => navButton.textContent?.trim())).toEqual([
       'Feed',
       'Niños',
       'Avisos',
@@ -35,8 +35,8 @@ describe('Sidebar', () => {
     ]);
     expect(navButtons[0].classList.contains('nav-item-active')).toBe(true);
     expect(navButtons[0].getAttribute('aria-current')).toBe('page');
-    expect(navButtons.slice(1).every((btn) => !btn.classList.contains('nav-item-active'))).toBe(
-      true,
-    );
+    expect(
+      navButtons.slice(1).every((navButton) => !navButton.classList.contains('nav-item-active')),
+    ).toBe(true);
   });
 });
