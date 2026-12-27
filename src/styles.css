@@ -1,1 +1,82 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  --color-bg-canvas: #f6ecdf;
+  --color-bg-surface: #fffdf9;
+  --color-bg-photo: #f4ece1;
+
+  --color-border: #ece0d0;
+  --color-border-divider: #e7dac8;
+  --color-border-subtle: #f0e6d8;
+  --color-border-dashed: #dbcdba;
+  --color-scrollbar: #e4d6c4;
+
+  --color-text-primary: #3f362e;
+  --color-text-body: #4a4038;
+  --color-text-nav: #6e6359;
+  --color-text-section: #8a7c6d;
+  --color-text-secondary: #94887b;
+  --color-text-muted: #a89a8b;
+  --color-text-placeholder: #b0a290;
+
+  --color-accent: #f2937a;
+  --color-accent-light: #f8c3a8;
+  --color-accent-button-top: #f4977e;
+  --color-accent-button-bottom: #ee8164;
+  --color-accent-soft: #fbe3d8;
+  --color-accent-strong: #d9583c;
+  --color-accent-heart: #e0654a;
+  --color-accent-link: #c5503a;
+
+  --color-badge-logro-bg: #cfebd8;
+  --color-badge-logro-fg: #3e9b6c;
+  --color-badge-actividad-bg: #c7e7f1;
+  --color-badge-actividad-fg: #2e89a6;
+  --color-badge-anuncio-bg: #ccd8f4;
+  --color-badge-anuncio-fg: #4e72c8;
+
+  --color-avatar-blue-bg: #a9d9e8;
+  --color-avatar-blue-fg: #1f7a93;
+
+  --shadow-card: 0 4px 16px -12px rgba(120, 90, 60, 0.5);
+  --shadow-composer: 0 4px 14px -10px rgba(120, 90, 60, 0.4);
+  --shadow-primary-btn: 0 8px 18px -8px rgba(238, 129, 100, 0.75);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
