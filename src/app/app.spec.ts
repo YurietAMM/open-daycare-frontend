@@ -16,70 +16,45 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the sidebar and main router outlet shell', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelector('app-sidebar')).not.toBeNull();
-    expect(compiled.querySelector('main.app-main router-outlet')).not.toBeNull();
-  });
-
-  it('should collapse and restore the desktop sidebar via hamburger buttons', async () => {
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-
-    expect(compiled.querySelector('.desktop-expand-btn')).toBeNull();
-
-    const collapseButton = compiled.querySelector('.sidebar-toggle-btn') as HTMLButtonElement;
-    collapseButton.click();
-    fixture.detectChanges();
-
-    expect(compiled.querySelector('app-sidebar')?.classList.contains('is-collapsed')).toBe(true);
-    const expandButton = compiled.querySelector('.desktop-expand-btn') as HTMLButtonElement;
-    expect(expandButton).not.toBeNull();
-
-    expandButton.click();
-    fixture.detectChanges();
-
-    expect(compiled.querySelector('app-sidebar')?.classList.contains('is-collapsed')).toBe(false);
-    expect(compiled.querySelector('.desktop-expand-btn')).toBeNull();
-  });
-
-  it('should open and close the mobile drawer via backdrop and sidebar navigation', async () => {
+  it('should render MainShell and Sidebar on / and /ninos', async () => {
     const router = TestBed.inject(Router);
-    await router.navigateByUrl('/');
-
     const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
 
-    const menuTriggerButton = compiled.querySelector('.menu-trigger-btn') as HTMLButtonElement;
-    menuTriggerButton.click();
-    fixture.detectChanges();
-
-    expect(compiled.querySelector('app-sidebar')?.classList.contains('is-mobile-open')).toBe(true);
-    const backdrop = compiled.querySelector('.sidebar-backdrop') as HTMLElement;
-    expect(backdrop).not.toBeNull();
-
-    backdrop.click();
-    fixture.detectChanges();
-
-    expect(compiled.querySelector('app-sidebar')?.classList.contains('is-mobile-open')).toBe(false);
-    expect(compiled.querySelector('.sidebar-backdrop')).toBeNull();
-
-    menuTriggerButton.click();
-    fixture.detectChanges();
-
-    const childrenLink = compiled.querySelectorAll('a.nav-item')[1] as HTMLAnchorElement;
-    childrenLink.click();
+    await router.navigateByUrl('/');
     fixture.detectChanges();
     await fixture.whenStable();
 
-    expect(router.url).toBe('/ninos');
-    expect(compiled.querySelector('app-sidebar')?.classList.contains('is-mobile-open')).toBe(false);
+    expect(compiled.querySelector('app-main-shell')).not.toBeNull();
+    expect(compiled.querySelector('app-sidebar')).not.toBeNull();
+
+    await router.navigateByUrl('/ninos');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-main-shell')).not.toBeNull();
+    expect(compiled.querySelector('app-sidebar')).not.toBeNull();
+  });
+
+  it('should render /login and /activar-cuenta without MainShell or Sidebar', async () => {
+    const router = TestBed.inject(Router);
+    const fixture = TestBed.createComponent(App);
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    await router.navigateByUrl('/login');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-login-page')).not.toBeNull();
+    expect(compiled.querySelector('app-main-shell')).toBeNull();
+    expect(compiled.querySelector('app-sidebar')).toBeNull();
+
+    await router.navigateByUrl('/activar-cuenta');
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(compiled.querySelector('app-activate-account-page')).not.toBeNull();
+    expect(compiled.querySelector('app-main-shell')).toBeNull();
+    expect(compiled.querySelector('app-sidebar')).toBeNull();
   });
 });

@@ -15,6 +15,7 @@ describe('Sidebar', () => {
           { path: '', component: DummyRouteComponent },
           { path: 'ninos', component: DummyRouteComponent },
           { path: 'ninos/:id', component: DummyRouteComponent },
+          { path: 'login', component: DummyRouteComponent },
         ]),
       ],
     }).compileComponents();
@@ -124,5 +125,45 @@ describe('Sidebar', () => {
     const hostElement = fixture.nativeElement as HTMLElement;
     expect(hostElement.classList.contains('is-collapsed')).toBe(true);
     expect(hostElement.classList.contains('is-mobile-open')).toBe(true);
+  });
+
+  it('should navigate to /login and emit navigateItem when clicking the sun icon', async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+
+    const fixture = TestBed.createComponent(Sidebar);
+    let emitted = false;
+    fixture.componentInstance.navigateItem.subscribe(() => {
+      emitted = true;
+    });
+
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const sunLink = fixture.nativeElement.querySelector('a.brand-icon') as HTMLAnchorElement;
+    expect(sunLink).not.toBeNull();
+    sunLink.click();
+    await fixture.whenStable();
+
+    expect(emitted).toBe(true);
+    expect(router.url).toBe('/login');
+  });
+
+  it('should keep the logout button inert', async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+
+    const fixture = TestBed.createComponent(Sidebar);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const logoutButton = fixture.nativeElement.querySelector(
+      'button.logout-btn',
+    ) as HTMLButtonElement;
+    expect(logoutButton.type).toBe('button');
+    logoutButton.click();
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/');
   });
 });
