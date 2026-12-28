@@ -5,12 +5,14 @@
   --color-bg-canvas: #f6ecdf;
   --color-bg-surface: #fffdf9;
   --color-bg-photo: #f4ece1;
+  --color-bg-auth: #fbf4ec;
 
   --color-border: #ece0d0;
   --color-border-divider: #e7dac8;
   --color-border-subtle: #f0e6d8;
   --color-border-dashed: #dbcdba;
   --color-border-hover: #f2a78e;
+  --color-border-input: #eadfd0;
   --color-scrollbar: #e4d6c4;
 
   --color-text-primary: #3f362e;
@@ -30,6 +32,14 @@
   --color-accent-strong: #d9583c;
   --color-accent-heart: #e0654a;
   --color-accent-link: #c5503a;
+
+  --color-coral-gradient-start: #f6a98e;
+  --color-coral-gradient-mid: #f2937a;
+  --color-coral-gradient-end: #ec7e62;
+
+  --color-consent-bg: #fbf1d6;
+  --color-consent-text: #8a7234;
+  --color-consent-check: #5fb97e;
 
   --color-badge-logro-bg: #cfebd8;
   --color-badge-logro-fg: #3e9b6c;
@@ -64,6 +74,8 @@
   --shadow-card: 0 4px 16px -12px rgba(120, 90, 60, 0.5);
   --shadow-composer: 0 4px 14px -10px rgba(120, 90, 60, 0.4);
   --shadow-primary-btn: 0 8px 18px -8px rgba(238, 129, 100, 0.75);
+  --shadow-auth-btn: 0 10px 22px -8px rgba(238, 129, 100, 0.7);
+  --shadow-auth-icon: 0 12px 26px -10px rgba(238, 129, 100, 0.65);
 }
 
 * {
@@ -88,8 +100,17 @@ a {
   color: inherit;
 }
 
+input,
 button {
   font-family: inherit;
+}
+
+input:focus {
+  outline: none;
+}
+
+::placeholder {
+  color: var(--color-text-search-placeholder);
 }
 
 ::-webkit-scrollbar {
