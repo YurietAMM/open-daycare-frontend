@@ -10,6 +10,7 @@
   --color-border-divider: #e7dac8;
   --color-border-subtle: #f0e6d8;
   --color-border-dashed: #dbcdba;
+  --color-border-hover: #f2a78e;
   --color-scrollbar: #e4d6c4;
 
   --color-text-primary: #3f362e;
@@ -19,6 +20,7 @@
   --color-text-secondary: #94887b;
   --color-text-muted: #a89a8b;
   --color-text-placeholder: #b0a290;
+  --color-text-search-placeholder: #b6a99b;
 
   --color-accent: #f2937a;
   --color-accent-light: #f8c3a8;
@@ -35,9 +37,29 @@
   --color-badge-actividad-fg: #2e89a6;
   --color-badge-anuncio-bg: #ccd8f4;
   --color-badge-anuncio-fg: #4e72c8;
+  --color-badge-allergy-bg: #fbd8cc;
+  --color-badge-allergy-fg: #d9684a;
+  --color-badge-link-bg: #f9d2de;
+  --color-badge-link-fg: #c56486;
+  --color-badge-pending-bg: #f7e7a6;
+  --color-badge-pending-fg: #9a7b1e;
+
+  --color-alert-bg: #fbdad6;
+  --color-alert-border: #f4a8a0;
+  --color-alert-title: #c5413a;
+  --color-alert-text: #b25249;
 
   --color-avatar-blue-bg: #a9d9e8;
   --color-avatar-blue-fg: #1f7a93;
+  --color-avatar-pink-bg: #f4b8cc;
+  --color-avatar-pink-fg: #c44a7a;
+  --color-avatar-green-bg: #b9dec4;
+  --color-avatar-green-fg: #3e8b62;
+  --color-avatar-yellow-bg: #f4dc8e;
+  --color-avatar-yellow-fg: #9a7b1e;
+  --color-avatar-purple-bg: #c9b6e8;
+  --color-avatar-purple-fg: #7b5fc0;
+  --color-avatar-parent-blue-bg: #a9c7e8;
 
   --shadow-card: 0 4px 16px -12px rgba(120, 90, 60, 0.5);
   --shadow-composer: 0 4px 14px -10px rgba(120, 90, 60, 0.4);
