@@ -1,0 +1,31 @@
+<a class="child-card" [routerLink]="['/ninos', child().id]">
+  <div class="child-avatar" [class]="'child-avatar child-avatar-' + child().avatarTone" aria-hidden="true">
+    {{ child().initial }}
+  </div>
+
+  <div class="child-meta">
+    <div class="child-name">{{ child().fullName }}</div>
+    <div class="child-summary">{{ child().ageLabel }} · {{ child().parentsSummary }}</div>
+  </div>
+
+  @if (child().badge; as badge) {
+    <span class="child-badge" [class]="'child-badge child-badge-' + badge.tone">
+      {{ badge.label }}
+    </span>
+  } @else {
+    <svg
+      class="child-chevron"
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  }
+</a>
