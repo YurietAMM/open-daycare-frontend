@@ -1,0 +1,266 @@
+:host {
+  display: block;
+}
+
+.login-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: var(--color-bg-auth);
+  overflow-x: clip;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    var(--color-coral-gradient-start) 0%,
+    var(--color-coral-gradient-mid) 45%,
+    var(--color-coral-gradient-end) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 60px;
+  color: #fff;
+}
+
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-circle-top {
+  width: 420px;
+  height: 420px;
+  background: rgba(255, 255, 255, 0.12);
+  top: -140px;
+  right: -120px;
+}
+
+.hero-circle-bottom {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.1);
+  bottom: -110px;
+  left: -80px;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+}
+
+.hero-brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  cursor: pointer;
+}
+
+.hero-brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  letter-spacing: 0.5px;
+}
+
+.hero-copy {
+  position: relative;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 42px;
+  line-height: 1.12;
+  margin: 0 0 18px;
+}
+
+.hero-description {
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 430px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-footer {
+  position: relative;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 392px;
+}
+
+.mobile-brand-header {
+  display: none;
+}
+
+.mobile-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, var(--color-accent-light), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: var(--shadow-auth-icon);
+}
+
+.mobile-brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--color-text-primary);
+}
+
+.form-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  margin: 0 0 6px;
+  color: var(--color-text-primary);
+}
+
+.form-subtitle {
+  margin: 0 0 28px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+}
+
+.field-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-border-input);
+  background: #fff;
+  font-size: 15px;
+  color: var(--color-text-primary);
+}
+
+.email-input {
+  margin-bottom: 18px;
+}
+
+.password-input {
+  margin-bottom: 10px;
+}
+
+.forgot-row {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.forgot-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--color-accent-link);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-button-top),
+    var(--color-accent-button-bottom)
+  );
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow-auth-btn);
+}
+
+.invite-prompt {
+  text-align: center;
+  margin: 24px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 14.5px;
+}
+
+.invite-link {
+  color: var(--color-accent-link);
+  font-weight: 800;
+}
+
+@media (max-width: 1023px) {
+  .hero-panel {
+    padding: 40px 32px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 15.5px;
+  }
+
+  .form-panel {
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 32px 20px;
+    align-items: center;
+  }
+
+  .mobile-brand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .form-heading {
+    font-size: 28px;
+  }
+}
