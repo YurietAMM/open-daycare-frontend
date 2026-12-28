@@ -13,10 +13,10 @@ export const CLASSROOM_PROFILE: ClassroomProfile = {
 };
 
 export const SIDEBAR_NAV_ITEMS: readonly SidebarNavItem[] = [
-  { id: 'feed', label: 'Feed', icon: 'home', active: true },
-  { id: 'ninos', label: 'Niños', icon: 'children', active: false },
-  { id: 'avisos', label: 'Avisos', icon: 'notices', active: false },
-  { id: 'mi-cuenta', label: 'Mi cuenta', icon: 'account', active: false },
+  { id: 'feed', label: 'Feed', icon: 'home', route: '/', exactMatch: true },
+  { id: 'ninos', label: 'Niños', icon: 'children', route: '/ninos', exactMatch: false },
+  { id: 'avisos', label: 'Avisos', icon: 'notices' },
+  { id: 'mi-cuenta', label: 'Mi cuenta', icon: 'account' },
 ];
 
 export const FEED_POSTS: readonly FeedPost[] = [

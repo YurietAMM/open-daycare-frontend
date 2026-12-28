@@ -6,7 +6,8 @@ export interface SidebarNavItem {
   id: string;
   label: string;
   icon: SidebarIconName;
-  active: boolean;
+  route?: string;
+  exactMatch?: boolean;
 }
 
 export interface ClassroomProfile {
