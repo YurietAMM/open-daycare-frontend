@@ -4,7 +4,6 @@
 
 .profile-container {
   max-width: 820px;
-  width: 100%;
   margin: 0 auto;
   padding: 34px 40px 80px;
 }
@@ -30,46 +29,68 @@
   flex-wrap: wrap;
 }
 
+.profile-main,
+.profile-sidebar,
+.parents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .profile-main {
   flex: 1;
   min-width: 300px;
-  display: flex;
-  flex-direction: column;
   gap: 18px;
 }
 
-.profile-header {
+.profile-sidebar {
+  width: 300px;
+  flex: none;
+}
+
+.profile-header,
+.parent-row,
+.link-parent-btn {
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+
+.profile-header {
   gap: 18px;
+}
+
+.profile-avatar,
+.allergy-icon,
+.parent-avatar,
+.link-parent-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
 }
 
 .profile-avatar {
   width: 84px;
   height: 84px;
-  border-radius: 50%;
   background: var(--color-avatar-blue-bg);
   color: var(--color-avatar-blue-fg);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 34px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
+  font: 600 34px var(--font-display);
 }
 
-.profile-identity {
+.profile-identity,
+.parent-meta {
   flex: 1;
   min-width: 0;
 }
 
-.profile-name {
+.profile-name,
+.not-found-title {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 28px;
   margin: 0;
-  color: var(--color-text-primary);
 }
 
 .profile-subtitle {
@@ -78,16 +99,23 @@
   font-size: 15px;
 }
 
-.edit-btn {
-  border: 1.5px solid var(--color-border);
+.edit-btn,
+.details-card,
+.parents-card,
+.not-found-card {
   background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.edit-btn {
+  border-width: 1.5px;
   color: var(--color-text-nav);
   font-weight: 700;
   font-size: 14px;
   padding: 9px 16px;
   border-radius: 12px;
   cursor: pointer;
-  flex: none;
 }
 
 .allergy-card {
@@ -103,14 +131,6 @@
   height: 40px;
   border-radius: 11px;
   background: var(--color-alert-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-
-.allergy-content {
-  min-width: 0;
 }
 
 .allergy-title {
@@ -127,18 +147,15 @@
 }
 
 .details-card {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
   overflow: hidden;
 }
 
 .detail-row {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
   padding: 15px 18px;
   border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 14.5px;
 }
 
 .detail-row:last-child {
@@ -147,89 +164,61 @@
 
 .detail-label {
   color: var(--color-text-secondary);
-  font-size: 14.5px;
 }
 
-.detail-value {
+.detail-value,
+.parent-name,
+.parents-heading,
+.parent-badge,
+.link-parent-label {
   font-weight: 800;
-  color: var(--color-text-primary);
-  font-size: 14.5px;
 }
 
-.profile-sidebar {
-  width: 300px;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.daily-summary-btn,
+.not-found-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  border-radius: 14px;
+  padding: 13px;
 }
 
 .daily-summary-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   gap: 9px;
   width: 100%;
-  padding: 13px;
   border: 0;
-  border-radius: 14px;
   background: var(--color-text-primary);
-  color: #fff;
-  font-weight: 800;
   font-size: 15px;
   cursor: pointer;
 }
 
 .parents-card {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
   padding: 16px 18px;
 }
 
 .parents-heading {
   font-size: 12.5px;
-  font-weight: 800;
   letter-spacing: 0.8px;
   color: var(--color-text-section);
   margin-bottom: 14px;
 }
 
-.parents-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.parent-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.parent-avatar,
+.link-parent-icon {
+  width: 40px;
+  height: 40px;
 }
 
 .parent-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
   color: #fff;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
+  font: 600 16px var(--font-display);
 }
 
-.parent-meta {
-  flex: 1;
-  min-width: 0;
-}
-
-.parent-name {
-  font-weight: 800;
+.parent-name,
+.link-parent-label {
   font-size: 14.5px;
-  color: var(--color-text-primary);
 }
 
 .parent-relation {
@@ -238,9 +227,7 @@
 }
 
 .parent-badge {
-  flex: none;
   font-size: 10.5px;
-  font-weight: 800;
   padding: 4px 9px;
   border-radius: 999px;
 }
@@ -256,70 +243,39 @@
 }
 
 .link-parent-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   padding: 8px 0 0;
   border: 0;
   background: transparent;
   cursor: pointer;
-  text-align: left;
 }
 
 .link-parent-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
   border: 1.5px dashed var(--color-border-dashed);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: var(--color-text-placeholder);
-  flex: none;
 }
 
 .link-parent-label {
-  font-weight: 800;
-  font-size: 14.5px;
   color: var(--color-accent-link);
 }
 
 .not-found-card {
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 18px;
   padding: 40px 24px;
   text-align: center;
 }
 
 .not-found-title {
-  font-family: var(--font-display);
-  font-weight: 600;
   font-size: 24px;
-  margin: 0 0 8px;
-  color: var(--color-text-primary);
+  margin-bottom: 8px;
 }
 
 .not-found-description {
   margin: 0 0 20px;
   color: var(--color-text-secondary);
-  font-size: 15px;
 }
 
 .not-found-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   padding: 11px 18px;
-  border-radius: 14px;
-  background: linear-gradient(
-    180deg,
-    var(--color-accent-button-top),
-    var(--color-accent-button-bottom)
-  );
-  color: #fff;
-  font-weight: 800;
-  font-size: 14.5px;
+  background: linear-gradient(180deg, var(--color-accent-button-top), var(--color-accent-button-bottom));
 }
 
 @media (max-width: 1023px) {
@@ -332,32 +288,26 @@
   .profile-container {
     padding: 20px 16px 48px;
   }
-
   .profile-layout {
     flex-direction: column;
     gap: 18px;
   }
-
   .profile-main {
     min-width: 0;
     width: 100%;
   }
-
   .profile-header {
     flex-wrap: wrap;
     gap: 14px;
   }
-
   .profile-avatar {
     width: 68px;
     height: 68px;
     font-size: 28px;
   }
-
   .profile-name {
     font-size: 24px;
   }
-
   .profile-sidebar {
     width: 100%;
   }
